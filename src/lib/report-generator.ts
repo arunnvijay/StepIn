@@ -136,7 +136,7 @@ export const generateDocx = (data: ProcessedData) => {
     const fileDownload = document.createElement("a");
     document.body.appendChild(fileDownload);
     fileDownload.href = source;
-    fileDownload.download = `StepIn_Report_${data.formData.firstName}.docx`;
+    fileDownload.download = `StepIn_Report_${data.formData.firstName}.doc`;
     fileDownload.click();
     document.body.removeChild(fileDownload);
 };
