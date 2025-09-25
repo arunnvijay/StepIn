@@ -13,24 +13,20 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { CheckCircle, Download, Edit, Share2, TrendingUp, XCircle, Info, FileLock, ChevronDown } from 'lucide-react';
+import { CheckCircle, Download, Edit, Share2, TrendingUp, XCircle, Info, ChevronDown } from 'lucide-react';
 import { ScoreMeter } from '@/components/results/ScoreMeter';
 import { Recommendations } from '@/components/results/Recommendations';
 import type { ProcessedData } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
-import { anonymizeDocumentsAction } from '../actions';
 import { generatePdf, generateDocx } from '@/lib/report-generator';
 import { useToast } from '@/hooks/use-toast';
+import { EligibleCreditCards } from '@/components/results/EligibleCreditCards';
 
 export function ResultsClientPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { toast } = useToast();
   const [data, setData] = useState<ProcessedData | null>(null);
-  const [documents, setDocuments] = useState<string[]>([]);
-  const [isAnonymizing, setIsAnonymizing] = useState(false);
-  const [anonymized, setAnonymized] = useState(false);
-
 
   useEffect(() => {
     const encodedData = searchParams.get('data');
@@ -42,12 +38,6 @@ export function ResultsClientPage() {
         parsedData.formData.dob = new Date(parsedData.formData.dob);
         setData(parsedData);
         
-        if (typeof window !== 'undefined') {
-          const storedDocs = sessionStorage.getItem('documentDataUris');
-          if (storedDocs) {
-            setDocuments(JSON.parse(storedDocs));
-          }
-        }
       } catch (error) {
         console.error('Failed to parse data, redirecting.', error);
         router.push('/get-started');
@@ -56,28 +46,6 @@ export function ResultsClientPage() {
       router.push('/get-started');
     }
   }, [searchParams, router]);
-
-  const handleAnonymize = async () => {
-    if (!documents || documents.length === 0) return;
-    setIsAnonymizing(true);
-    try {
-        await anonymizeDocumentsAction(documents);
-        setAnonymized(true);
-        toast({
-          title: "Documents Anonymized",
-          description: "Your documents have been successfully anonymized.",
-        });
-    } catch (error) {
-        console.error("Failed to anonymize documents", error);
-        toast({
-          variant: "destructive",
-          title: "Anonymization Failed",
-          description: "Could not anonymize your documents at this time.",
-        });
-    } finally {
-        setIsAnonymizing(false);
-    }
-  };
 
   const handleShare = async () => {
     if (!data) return;
@@ -225,6 +193,7 @@ export function ResultsClientPage() {
         </CardHeader>
         <CardContent>
            <Recommendations processedData={data} />
+           <EligibleCreditCards />
         </CardContent>
       </Card>
 
