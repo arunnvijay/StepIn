@@ -81,9 +81,21 @@ const generateDocxHtml = (data: ProcessedData): string => {
     </tr>
   `).join('');
 
+  // This specific HTML structure with XML namespaces is required for Word to correctly interpret the file.
   return `
     <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-      <head><meta charset='utf-8'><title>StepIn Thin-file Report</title></head>
+      <head>
+        <meta charset='utf-8'>
+        <title>StepIn Thin-file Report</title>
+        <!--[if gte mso 9]>
+        <xml>
+          <w:WordDocument>
+            <w:View>Print</w:View>
+            <w:Zoom>100</w:Zoom>
+          </w:WordDocument>
+        </xml>
+        <![endif]-->
+      </head>
       <body>
         <h1>StepIn Thin-file Report</h1>
         <p><b>For:</b> ${formData.firstName} ${formData.lastName}</p>
@@ -105,9 +117,9 @@ const generateDocxHtml = (data: ProcessedData): string => {
         <table style="width:100%; border-collapse: collapse;">
           <thead>
             <tr>
-              <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">Category</th>
-              <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">Points</th>
-              <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">Reason</th>
+              <th style="border: 1px solid #dddddd; text-align: left; padding: 8px; background-color: #f2f2f2;">Category</th>
+              <th style="border: 1px solid #dddddd; text-align: left; padding: 8px; background-color: #f2f2f2;">Points</th>
+              <th style="border: 1px solid #dddddd; text-align: left; padding: 8px; background-color: #f2f2f2;">Reason</th>
             </tr>
           </thead>
           <tbody>
@@ -120,14 +132,11 @@ const generateDocxHtml = (data: ProcessedData): string => {
 };
 
 export const generateDocx = (data: ProcessedData) => {
-    const htmlContent = generateDocxHtml(data);
-    const blob = new Blob([htmlContent], { type: 'application/msword' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `StepIn_Report_${data.formData.firstName}.docx`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    const source = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(generateDocxHtml(data));
+    const fileDownload = document.createElement("a");
+    document.body.appendChild(fileDownload);
+    fileDownload.href = source;
+    fileDownload.download = `StepIn_Report_${data.formData.firstName}.docx`;
+    fileDownload.click();
+    document.body.removeChild(fileDownload);
 };
