@@ -8,16 +8,20 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Separator } from '@/components/ui/separator';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { CheckCircle, Download, Edit, Share2, TrendingUp, XCircle, Info } from 'lucide-react';
+import { CheckCircle, Download, Edit, Share2, TrendingUp, XCircle, Info, FileLock } from 'lucide-react';
 import { ScoreMeter } from '@/components/results/ScoreMeter';
 import { Recommendations } from '@/components/results/Recommendations';
 import type { ProcessedData } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
+import { anonymizeDocumentsAction } from '../actions';
 
 export function ResultsClientPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [data, setData] = useState<ProcessedData | null>(null);
+  const [isAnonymizing, setIsAnonymizing] = useState(false);
+  const [anonymized, setAnonymized] = useState(false);
+
 
   useEffect(() => {
     const encodedData = searchParams.get('data');
@@ -36,6 +40,19 @@ export function ResultsClientPage() {
       router.push('/get-started');
     }
   }, [searchParams, router]);
+
+  const handleAnonymize = async () => {
+    if (!data?.documents) return;
+    setIsAnonymizing(true);
+    try {
+        await anonymizeDocumentsAction(data.documents);
+        setAnonymized(true);
+    } catch (error) {
+        console.error("Failed to anonymize documents", error);
+    } finally {
+        setIsAnonymizing(false);
+    }
+  };
 
   if (!data) {
     return (
@@ -134,6 +151,24 @@ export function ResultsClientPage() {
         </CardHeader>
         <CardContent>
            <Recommendations processedData={data} />
+        </CardContent>
+      </Card>
+      
+      <Card>
+        <CardHeader>
+          <CardTitle>Privacy Control</CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <p className="font-medium">Anonymize Your Documents</p>
+            <p className="text-sm text-muted-foreground">
+              Remove all personal information from your uploaded documents before storage. This action is irreversible.
+            </p>
+          </div>
+          <Button onClick={handleAnonymize} disabled={isAnonymizing || anonymized}>
+            {isAnonymizing ? 'Anonymizing...' : (anonymized ? 'Anonymized' : 'Anonymize Now')}
+            <FileLock className="ml-2 h-4 w-4" />
+          </Button>
         </CardContent>
       </Card>
 

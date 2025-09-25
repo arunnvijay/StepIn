@@ -66,6 +66,15 @@ export function GetStartedClientPage() {
     setDocState(prev => ({ ...prev, [category]: files }));
   };
 
+  const readFileAsDataURL = (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result as string);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+    });
+  };
+
   async function onSubmit(values: StepInFormValues) {
     setIsSubmitting(true);
 
@@ -85,8 +94,11 @@ export function GetStartedClientPage() {
       dob: values.dob.toISOString(),
     };
 
+    const allFiles: File[] = Object.values(docState).flat();
+    const documentDataUris = await Promise.all(allFiles.map(readFileAsDataURL));
+
     try {
-      const result = await generateReportAction(formData, docCounts);
+      const result = await generateReportAction(formData, docCounts, documentDataUris);
       if (result.success) {
         router.push(`/processing?data=${result.data}`);
       } else {

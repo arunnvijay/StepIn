@@ -2,12 +2,14 @@
 
 import { calculateThinFileScore } from '@/lib/scoring';
 import { generatePersonalizedRecommendations } from '@/ai/flows/generate-personalized-recommendations';
+import { anonymizeDocuments } from '@/ai/flows/anonymize-documents';
 import type { DocumentCounts, ProcessedData, ScoreResult, StepInFormValues } from '@/lib/types';
 import type { GeneratePersonalizedRecommendationsInput } from '@/ai/flows/generate-personalized-recommendations';
 
 export async function generateReportAction(
   formData: Record<string, any>, 
-  docCounts: DocumentCounts
+  docCounts: DocumentCounts,
+  documents: string[]
 ): Promise<{ success: boolean; data?: string; error?: string }> {
   try {
     const scoreResult = calculateThinFileScore(docCounts);
@@ -21,6 +23,7 @@ export async function generateReportAction(
     const dataToEncode: Omit<ProcessedData, 'docCounts'> & { docCounts: DocumentCounts } = {
       formData: processedFormData,
       scoreResult,
+      documents,
       docCounts,
     };
     
@@ -64,5 +67,16 @@ export async function getRecommendationsAction(
     } catch (error) {
         console.error("Error fetching recommendations:", error);
         return { recommendations: ["We couldn't generate recommendations at this time. Please try again later."] };
+    }
+}
+
+
+export async function anonymizeDocumentsAction(documents: string[]): Promise<{anonymizedDocs: string[]}> {
+    try {
+        const result = await anonymizeDocuments({ documents });
+        return { anonymizedDocs: result.anonymizedDocuments };
+    } catch(error) {
+        console.error("Error anonymizing documents:", error);
+        return { anonymizedDocs: [] };
     }
 }

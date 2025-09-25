@@ -48,4 +48,5 @@ export type ProcessedData = {
   formData: StepInFormValues;
   scoreResult: ScoreResult;
   docCounts: DocumentCounts;
+  documents: string[];
 };
