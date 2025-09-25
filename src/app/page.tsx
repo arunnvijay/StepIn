@@ -20,7 +20,7 @@ export default function WelcomePage() {
             Build Your Credit Profile, Simply.
           </h1>
           <p className="mt-4 text-lg md:text-xl text-muted-foreground">
-            StepIn is a mobile-first assistant that helps India’s credit-invisible population build a financial identity. By using everyday documents, it creates a transparent path to becoming “credit ready” even without a prior credit history.
+            StepIn is an assistant that helps India’s credit-invisible population build a financial identity. By using everyday documents, it creates a transparent path to becoming “credit ready” even without a prior credit history.
           </p>
           <Button asChild size="lg" className="mt-8 text-lg px-10 py-6">
             <Link href="/get-started">Get Started</Link>
