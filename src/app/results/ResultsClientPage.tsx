@@ -19,6 +19,7 @@ export function ResultsClientPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [data, setData] = useState<ProcessedData | null>(null);
+  const [documents, setDocuments] = useState<string[]>([]);
   const [isAnonymizing, setIsAnonymizing] = useState(false);
   const [anonymized, setAnonymized] = useState(false);
 
@@ -32,6 +33,13 @@ export function ResultsClientPage() {
         // Date is stringified, so convert it back
         parsedData.formData.dob = new Date(parsedData.formData.dob);
         setData(parsedData);
+        
+        if (typeof window !== 'undefined') {
+          const storedDocs = sessionStorage.getItem('documentDataUris');
+          if (storedDocs) {
+            setDocuments(JSON.parse(storedDocs));
+          }
+        }
       } catch (error) {
         console.error('Failed to parse data, redirecting.', error);
         router.push('/get-started');
@@ -42,10 +50,10 @@ export function ResultsClientPage() {
   }, [searchParams, router]);
 
   const handleAnonymize = async () => {
-    if (!data?.documents) return;
+    if (!documents || documents.length === 0) return;
     setIsAnonymizing(true);
     try {
-        await anonymizeDocumentsAction(data.documents);
+        await anonymizeDocumentsAction(documents);
         setAnonymized(true);
     } catch (error) {
         console.error("Failed to anonymize documents", error);

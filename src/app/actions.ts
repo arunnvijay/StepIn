@@ -20,16 +20,20 @@ export async function generateReportAction(
       dob: new Date(formData.dob),
     } as StepInFormValues;
 
-    const dataToEncode: Omit<ProcessedData, 'docCounts'> & { docCounts: DocumentCounts } = {
+    // Remove documents from the data passed to the URL to avoid "Request Entity Too Large" error.
+    const dataToEncode: Omit<ProcessedData, 'documents'> = {
       formData: processedFormData,
       scoreResult,
-      documents,
       docCounts,
     };
     
     const dataString = JSON.stringify(dataToEncode);
     const encodedData = Buffer.from(dataString).toString('base64');
     
+    // We can still kick off the anonymization process in the background if needed,
+    // without waiting for it or passing the documents to the next page.
+    // For now, we'll just handle it on the results page.
+
     return { success: true, data: encodedData };
 
   } catch (error) {

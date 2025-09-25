@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'next/navigation';
@@ -48,6 +48,7 @@ export function GetStartedClientPage() {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [docState, setDocState] = useState<Record<string, File[]>>({});
+  const allDocDataUris = useRef<string[]>([]);
 
   const form = useForm<StepInFormValues>({
     resolver: zodResolver(formSchema),
@@ -62,10 +63,6 @@ export function GetStartedClientPage() {
     },
   });
 
-  const handleFileChange = (category: string, files: File[]) => {
-    setDocState(prev => ({ ...prev, [category]: files }));
-  };
-
   const readFileAsDataURL = (file: File): Promise<string> => {
     return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -74,6 +71,16 @@ export function GetStartedClientPage() {
         reader.readAsDataURL(file);
     });
   };
+
+  const handleFileChange = async (category: string, files: File[]) => {
+    setDocState(prev => ({ ...prev, [category]: files }));
+    const allFiles: File[] = Object.values({ ...docState, [category]: files }).flat();
+    allDocDataUris.current = await Promise.all(allFiles.map(readFileAsDataURL));
+    if (typeof window !== 'undefined') {
+        sessionStorage.setItem('documentDataUris', JSON.stringify(allDocDataUris.current));
+    }
+  };
+
 
   async function onSubmit(values: StepInFormValues) {
     setIsSubmitting(true);
@@ -94,11 +101,8 @@ export function GetStartedClientPage() {
       dob: values.dob.toISOString(),
     };
 
-    const allFiles: File[] = Object.values(docState).flat();
-    const documentDataUris = await Promise.all(allFiles.map(readFileAsDataURL));
-
     try {
-      const result = await generateReportAction(formData, docCounts, documentDataUris);
+      const result = await generateReportAction(formData, docCounts, allDocDataUris.current);
       if (result.success) {
         router.push(`/processing?data=${result.data}`);
       } else {
