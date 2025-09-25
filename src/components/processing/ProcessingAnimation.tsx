@@ -2,7 +2,8 @@
 
 import { useSearchParams, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { BarChartBig, Bot, CheckCircle, FileCheck, FileCog, Loader2 } from 'lucide-react';
+import { Bot, CheckCircle, Loader2 } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 const steps = [
   "Extracting data from documents...",
