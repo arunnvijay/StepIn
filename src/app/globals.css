@@ -85,4 +85,7 @@ body {
   body {
     @apply bg-background text-foreground;
   }
+  .rdp-caption_label {
+    display: none;
+  }
 }
