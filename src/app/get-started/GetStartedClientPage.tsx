@@ -36,11 +36,11 @@ const documentCategories = [
   { id: 'electricityBills', label: '3 months electricity bills', required: true, maxFiles: 3 },
   { id: 'waterBills', label: '3 months water bills', required: true, maxFiles: 3 },
   { id: 'phoneBills', label: '3 months phone bills', required: true, maxFiles: 3 },
+  { id: 'rentReceipts', label: 'Rent receipts (3 months)', optional: true, maxFiles: 3 },
   { id: 'incomeProof', label: 'Monthly salary / daily wages proof', required: true, maxFiles: 1 },
   { id: 'insurancePremium', label: 'Insurance premium receipts', required: true, maxFiles: 6 },
   { id: 'propertyTax', label: 'Property tax', optional: true, maxFiles: 1 },
   { id: 'buildingTax', label: 'Building tax', optional: true, maxFiles: 1 },
-  { id: 'rentReceipts', label: 'Rent receipts (3 months)', optional: true, maxFiles: 3 },
 ] as const;
 
 
