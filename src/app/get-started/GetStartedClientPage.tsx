@@ -40,7 +40,7 @@ const documentCategories = [
   { id: 'insurancePremium', label: 'Insurance premium receipts', required: true, maxFiles: 6 },
   { id: 'propertyTax', label: 'Property tax', optional: true, maxFiles: 1 },
   { id: 'buildingTax', label: 'Building tax', optional: true, maxFiles: 1 },
-  { id: 'rentReceipts', label: 'Rent receipts (6 months)', optional: true, maxFiles: 6 },
+  { id: 'rentReceipts', label: 'Rent receipts (3 months)', optional: true, maxFiles: 3 },
 ] as const;
 
 

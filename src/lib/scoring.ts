@@ -94,13 +94,10 @@ export function calculateThinFileScore(docCounts: DocumentCounts): ScoreResult {
   // 8. Rent (10 points)
   let rentPoints = 0;
   let rentReason = 'No rent receipts uploaded.';
-  if (docCounts.rentReceipts >= 6) {
+  if (docCounts.rentReceipts >= 3) {
     rentPoints = 10;
-    rentReason = '6 months of rent receipts verified.';
-  } else if (docCounts.rentReceipts >= 3) {
-    rentPoints = 7;
-    rentReason = '3-5 months of rent receipts verified.';
-  } else if (docCoun.rentReceipts >= 1) {
+    rentReason = '3 months of rent receipts verified.';
+  } else if (docCounts.rentReceipts >= 1) {
     rentPoints = 5;
     rentReason = '1-2 months of rent receipts verified.';
   }
