@@ -227,24 +227,6 @@ export function ResultsClientPage() {
            <Recommendations processedData={data} />
         </CardContent>
       </Card>
-      
-      <Card>
-        <CardHeader>
-          <CardTitle>Privacy Control</CardTitle>
-        </CardHeader>
-        <CardContent className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div>
-            <p className="font-medium">Anonymize Your Documents</p>
-            <p className="text-sm text-muted-foreground">
-              Remove all personal information from your uploaded documents before storage. This action is irreversible.
-            </p>
-          </div>
-          <Button onClick={handleAnonymize} disabled={isAnonymizing || anonymized}>
-            {isAnonymizing ? 'Anonymizing...' : (anonymized ? 'Anonymized' : 'Anonymize Now')}
-            <FileLock className="ml-2 h-4 w-4" />
-          </Button>
-        </CardContent>
-      </Card>
 
       <Alert>
         <Info className="h-4 w-4" />
