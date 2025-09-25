@@ -15,51 +15,42 @@ export function calculateThinFileScore(docCounts: DocumentCounts): ScoreResult {
   // 1. Electricity Bills (20 points)
   let electricityPoints = 0;
   let electricityReason = 'No electricity bills uploaded.';
-  if (docCounts.electricityBills >= 6) {
+  if (docCounts.electricityBills >= 3) {
     electricityPoints = 20;
-    electricityReason = '6 months of on-time payments verified.';
-  } else if (docCounts.electricityBills >= 4) {
-    electricityPoints = 15;
-    electricityReason = '4-5 months of on-time payments verified.';
+    electricityReason = '3 months of on-time payments verified.';
   } else if (docCounts.electricityBills >= 1) {
     electricityPoints = 10;
-    electricityReason = '1-3 months of on-time payments verified.';
+    electricityReason = '1-2 months of on-time payments verified.';
   }
   breakdown.push({ name: 'Electricity Bills', points: electricityPoints, maxPoints: 20, reason: electricityReason });
-  if (electricityPoints > 10) positives.push(`Consistent electricity bill payments (${docCounts.electricityBills}/6 months).`);
+  if (electricityPoints > 10) positives.push(`Consistent electricity bill payments (${docCounts.electricityBills}/3 months).`);
   else if (docCounts.electricityBills === 0) concerns.push('Missing electricity bills. Uploading them can significantly improve your score.');
 
   // 2. Water Bills (10 points)
   let waterPoints = 0;
   let waterReason = 'No water bills uploaded.';
-  if (docCounts.waterBills >= 6) {
+  if (docCounts.waterBills >= 3) {
     waterPoints = 10;
-    waterReason = '6 months of on-time payments verified.';
-  } else if (docCounts.waterBills >= 4) {
-    waterPoints = 7;
-    waterReason = '4-5 months of on-time payments verified.';
+    waterReason = '3 months of on-time payments verified.';
   } else if (docCounts.waterBills >= 1) {
     waterPoints = 5;
-    waterReason = '1-3 months of on-time payments verified.';
+    waterReason = '1-2 months of on-time payments verified.';
   }
   breakdown.push({ name: 'Water Bills', points: waterPoints, maxPoints: 10, reason: waterReason });
-  if (waterPoints > 5) positives.push(`Consistent water bill payments (${docCounts.waterBills}/6 months).`);
+  if (waterPoints > 5) positives.push(`Consistent water bill payments (${docCounts.waterBills}/3 months).`);
 
   // 3. Phone Bills (10 points)
   let phonePoints = 0;
   let phoneReason = 'No phone bills uploaded.';
-  if (docCounts.phoneBills >= 6) {
+  if (docCounts.phoneBills >= 3) {
     phonePoints = 10;
-    phoneReason = '6 months of on-time payments verified.';
-  } else if (docCounts.phoneBills >= 4) {
-    phonePoints = 7;
-    phoneReason = '4-5 months of on-time payments verified.';
+    phoneReason = '3 months of on-time payments verified.';
   } else if (docCounts.phoneBills >= 1) {
     phonePoints = 5;
-    phoneReason = '1-3 months of on-time payments verified.';
+    phoneReason = '1-2 months of on-time payments verified.';
   }
   breakdown.push({ name: 'Phone Bills', points: phonePoints, maxPoints: 10, reason: phoneReason });
-  if (phonePoints > 5) positives.push(`Consistent phone bill payments (${docCounts.phoneBills}/6 months).`);
+  if (phonePoints > 5) positives.push(`Consistent phone bill payments (${docCounts.phoneBills}/3 months).`);
 
 
   // 4. Monthly Salary / Daily Wages (25 points) - Simplified for demo
@@ -109,7 +100,7 @@ export function calculateThinFileScore(docCounts: DocumentCounts): ScoreResult {
   } else if (docCounts.rentReceipts >= 3) {
     rentPoints = 7;
     rentReason = '3-5 months of rent receipts verified.';
-  } else if (docCounts.rentReceipts >= 1) {
+  } else if (docCoun.rentReceipts >= 1) {
     rentPoints = 5;
     rentReason = '1-2 months of rent receipts verified.';
   }
