@@ -88,4 +88,7 @@ body {
   .rdp-caption_label {
     display: none;
   }
+  .rdp-caption_dropdowns {
+    display: flex;
+  }
 }

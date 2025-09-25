@@ -49,6 +49,7 @@ export function GetStartedClientPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [docState, setDocState] = useState<Record<string, File[]>>({});
   const allDocDataUris = useRef<string[]>([]);
+  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
 
   const form = useForm<StepInFormValues>({
     resolver: zodResolver(formSchema),
@@ -167,7 +168,7 @@ export function GetStartedClientPage() {
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
                     <FormLabel>Date of Birth</FormLabel>
-                    <Popover>
+                    <Popover open={isDatePickerOpen} onOpenChange={setIsDatePickerOpen}>
                       <PopoverTrigger asChild>
                         <FormControl>
                           <Button
@@ -193,7 +194,10 @@ export function GetStartedClientPage() {
                           fromYear={1960}
                           toYear={new Date().getFullYear()}
                           selected={field.value}
-                          onSelect={field.onChange}
+                          onSelect={(date) => {
+                            field.onChange(date);
+                            setIsDatePickerOpen(false);
+                          }}
                           disabled={(date) =>
                             date > new Date() || date < new Date('1900-01-01')
                           }
