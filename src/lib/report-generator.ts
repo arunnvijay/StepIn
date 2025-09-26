@@ -139,12 +139,12 @@ const generateDocxHtml = (data: ProcessedData): string => {
 
 export const generateDocx = (data: ProcessedData) => {
     const htmlString = generateDocxHtml(data);
-    const blob = new Blob([htmlString], { type: 'application/msword' });
+    const blob = new Blob([htmlString], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
     
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `StepIn_Report_${data.formData.firstName}.doc`;
+    a.download = `StepIn_Report_${data.formData.firstName}.docx`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

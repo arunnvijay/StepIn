@@ -123,7 +123,7 @@ export function ResultsClientPage() {
                       </DropdownMenuTrigger>
                       <DropdownMenuContent>
                         <DropdownMenuItem onClick={() => generatePdf(data)}>Download as PDF</DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => generateDocx(data)}>Download as DOC</DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => generateDocx(data)}>Download as DOCX</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
 
