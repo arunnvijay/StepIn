@@ -83,9 +83,9 @@ const generateDocxHtml = (data: ProcessedData): string => {
 
   // This specific HTML structure with XML namespaces is required for Word to correctly interpret the file.
   return `
-    <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+    <html xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
       <head>
-        <meta charset='utf-8'>
+        <meta charset="utf-8">
         <title>StepIn Thin-file Report</title>
         <!--[if gte mso 9]>
         <xml>
@@ -95,6 +95,12 @@ const generateDocxHtml = (data: ProcessedData): string => {
           </w:WordDocument>
         </xml>
         <![endif]-->
+        <style>
+          body { font-family: sans-serif; }
+          table { border-collapse: collapse; width: 100%; }
+          th, td { border: 1px solid #dddddd; text-align: left; padding: 8px; }
+          th { background-color: #f2f2f2; }
+        </style>
       </head>
       <body>
         <h1>StepIn Thin-file Report</h1>
@@ -103,8 +109,8 @@ const generateDocxHtml = (data: ProcessedData): string => {
         <br/>
         <div style="text-align: center;">
           <h2>Your Thin-file Score</h2>
-          <h3>${scoreResult.totalScore} / 100</h3>
-          <h4>${scoreResult.classification}</h4>
+          <h3 style="font-size: 2em; margin: 0;">${scoreResult.totalScore} / 100</h3>
+          <h4 style="font-size: 1.5em; margin-top: 5px;">${scoreResult.classification}</h4>
         </div>
         <br/>
         <h2>Summary</h2>
@@ -112,14 +118,14 @@ const generateDocxHtml = (data: ProcessedData): string => {
         <ul>${positivesList}</ul>
         <h3>Concerns</h3>
         <ul>${concernsList}</ul>
-        <br pagebreak="true" />
+        <br style="page-break-before: always" />
         <h2>Score Breakdown</h2>
-        <table style="width:100%; border-collapse: collapse;">
+        <table>
           <thead>
             <tr>
-              <th style="border: 1px solid #dddddd; text-align: left; padding: 8px; background-color: #f2f2f2;">Category</th>
-              <th style="border: 1px solid #dddddd; text-align: left; padding: 8px; background-color: #f2f2f2;">Points</th>
-              <th style="border: 1px solid #dddddd; text-align: left; padding: 8px; background-color: #f2f2f2;">Reason</th>
+              <th>Category</th>
+              <th>Points</th>
+              <th>Reason</th>
             </tr>
           </thead>
           <tbody>
@@ -132,11 +138,15 @@ const generateDocxHtml = (data: ProcessedData): string => {
 };
 
 export const generateDocx = (data: ProcessedData) => {
-    const source = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(generateDocxHtml(data));
-    const fileDownload = document.createElement("a");
-    document.body.appendChild(fileDownload);
-    fileDownload.href = source;
-    fileDownload.download = `StepIn_Report_${data.formData.firstName}.doc`;
-    fileDownload.click();
-    document.body.removeChild(fileDownload);
+    const htmlString = generateDocxHtml(data);
+    const blob = new Blob([htmlString], { type: 'application/msword' });
+    
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `StepIn_Report_${data.formData.firstName}.doc`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
 };
