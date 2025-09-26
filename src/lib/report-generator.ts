@@ -139,14 +139,11 @@ const generateDocxHtml = (data: ProcessedData): string => {
 
 export const generateDocx = (data: ProcessedData) => {
     const htmlString = generateDocxHtml(data);
-    const blob = new Blob([htmlString], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
-    
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `StepIn_Report_${data.formData.firstName}.docx`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    const source = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(htmlString);
+    const fileDownload = document.createElement("a");
+    document.body.appendChild(fileDownload);
+    fileDownload.href = source;
+    fileDownload.download = `StepIn_Report_${data.formData.firstName}.doc`;
+    fileDownload.click();
+    document.body.removeChild(fileDownload);
 };
