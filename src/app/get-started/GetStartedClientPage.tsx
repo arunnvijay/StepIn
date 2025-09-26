@@ -28,19 +28,20 @@ import {
 } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
-import { CalendarIcon, Loader2, ShieldCheck, Info } from 'lucide-react';
+import { CalendarIcon, Loader2, ShieldCheck, Info, AlertTriangle } from 'lucide-react';
 import { DocumentUpload } from '@/components/get-started/DocumentUpload';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const documentCategories = [
   { id: 'electricityBills', label: '3 months electricity bills', required: true, maxFiles: 3 },
   { id: 'waterBills', label: '3 months water bills', required: true, maxFiles: 3 },
-  { id: 'phoneBills', label: '3 months phone bills', required: true, maxFiles: 3 },
-  { id: 'rentReceipts', label: 'Rent receipts (3 months)', optional: true, maxFiles: 3 },
   { id: 'incomeProof', label: 'Monthly salary / daily wages proof', required: true, maxFiles: 1 },
-  { id: 'insurancePremium', label: 'Insurance premium receipts', required: true, maxFiles: 6 },
+  { id: 'phoneBills', label: '3 months phone bills', optional: true, maxFiles: 3 },
+  { id: 'rentReceipts', label: 'Rent receipts (3 months)', optional: true, maxFiles: 3 },
+  { id: 'insurancePremium', label: 'Insurance premium receipts', optional: true, maxFiles: 6 },
   { id: 'propertyTax', label: 'Property tax', optional: true, maxFiles: 1 },
   { id: 'buildingTax', label: 'Building tax', optional: true, maxFiles: 1 },
+  { id: 'additionalBills', label: 'Additional bills (Gas, Internet etc)', optional: true, maxFiles: 3 },
 ] as const;
 
 
@@ -50,6 +51,7 @@ export function GetStartedClientPage() {
   const [docState, setDocState] = useState<Record<string, File[]>>({});
   const allDocDataUris = useRef<string[]>([]);
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
+  const [docError, setDocError] = useState<string | null>(null);
 
   const form = useForm<StepInFormValues>({
     resolver: zodResolver(formSchema),
@@ -82,8 +84,23 @@ export function GetStartedClientPage() {
     }
   };
 
+  const validateDocuments = (): boolean => {
+    const requiredDocs = documentCategories.filter(cat => cat.required);
+    for (const doc of requiredDocs) {
+      if (!docState[doc.id] || docState[doc.id].length === 0) {
+        setDocError(`Please upload at least one file for "${doc.label}".`);
+        return false;
+      }
+    }
+    setDocError(null);
+    return true;
+  };
 
   async function onSubmit(values: StepInFormValues) {
+    if (!validateDocuments()) {
+      return;
+    }
+    
     setIsSubmitting(true);
 
     const docCounts: DocumentCounts = {
@@ -95,6 +112,7 @@ export function GetStartedClientPage() {
       propertyTax: docState.propertyTax?.length ?? 0,
       buildingTax: docState.buildingTax?.length ?? 0,
       rentReceipts: docState.rentReceipts?.length ?? 0,
+      additionalBills: docState.additionalBills?.length ?? 0,
     };
     
     const formData = {
@@ -280,7 +298,7 @@ export function GetStartedClientPage() {
           <Card>
             <CardHeader>
               <CardTitle>Document Upload</CardTitle>
-                <p className="text-sm text-muted-foreground pt-1">Please upload digital copies (PDF, JPG, PNG) of available documents. The more you provide, the more accurate your score will be.</p>
+                <p className="text-sm text-muted-foreground pt-1">Please upload digital copies of available documents (DOC, PDF, JPG, PNG). The more you provide, the better your score will be.</p>
             </CardHeader>
             <CardContent className="space-y-4">
               {documentCategories.map(cat => (
@@ -290,10 +308,18 @@ export function GetStartedClientPage() {
                   label={cat.label}
                   onFileChange={handleFileChange}
                   maxFiles={cat.maxFiles}
+                  required={cat.required}
                   optional={cat.optional}
-                  accept=".pdf,.jpg,.jpeg,.png,.docx,.txt"
+                  accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.txt"
                 />
               ))}
+               {docError && (
+                <Alert variant="destructive">
+                  <AlertTriangle className="h-4 w-4" />
+                  <AlertTitle>Missing Required Documents</AlertTitle>
+                  <AlertDescription>{docError}</AlertDescription>
+                </Alert>
+              )}
             </CardContent>
           </Card>
 

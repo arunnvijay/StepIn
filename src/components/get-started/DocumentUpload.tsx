@@ -10,6 +10,7 @@ interface DocumentUploadProps {
   label: string;
   onFileChange: (category: string, files: File[]) => void;
   maxFiles: number;
+  required?: boolean;
   optional?: boolean;
   accept: string;
 }
@@ -19,6 +20,7 @@ export function DocumentUpload({
   label,
   onFileChange,
   maxFiles,
+  required = false,
   optional = false,
   accept,
 }: DocumentUploadProps) {
@@ -44,7 +46,7 @@ export function DocumentUpload({
     <div className="rounded-lg border p-4 space-y-3">
       <div className="flex justify-between items-center">
         <label className="font-medium">
-          {label} {optional && <Badge variant="outline" className="ml-2 align-middle">Optional</Badge>}
+          {label} {!required && <Badge variant="outline" className="ml-2 align-middle">Optional</Badge>}
         </label>
         <Button
           type="button"
@@ -82,8 +84,8 @@ export function DocumentUpload({
           ))}
         </div>
       ) : (
-        <p className="text-sm text-muted-foreground">
-          No files uploaded.
+         <p className="text-sm text-muted-foreground">
+          {required ? 'This document is required.' : 'No files uploaded.'}
         </p>
       )}
     </div>

@@ -24,6 +24,7 @@ export type DocumentCounts = {
   propertyTax: number;
   buildingTax: number;
   rentReceipts: number;
+  additionalBills: number;
 };
 
 export type ScoringInput = StepInFormValues & DocumentCounts;

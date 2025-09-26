@@ -11,21 +11,21 @@ const dummyCards = [
         cardName: "MoneyBack+",
         imageUrl: "https://picsum.photos/seed/hdfc/300/180",
         features: ["Up to 5% cashback on partner merchants.", "Zero lost card liability."],
-        link: "#",
+        link: "https://www.hdfcbank.com/personal/pay/cards/credit-cards/moneyback-plus",
     },
     {
         bankName: "ICICI Bank",
         cardName: "Amazon Pay Card",
         imageUrl: "https://picsum.photos/seed/icici/300/180",
         features: ["5% back on Amazon for Prime members.", "No-cost EMI on select purchases."],
-        link: "#",
+        link: "https://www.amazon.in/cbcc/marketpage",
     },
     {
         bankName: "SBI",
         cardName: "SimplyCLICK",
         imageUrl: "https://picsum.photos/seed/sbi/300/180",
         features: ["10X rewards on online partner spends.", "Milestone rewards on reaching spend targets."],
-        link: "#",
+        link: "https://www.sbicard.com/en/personal/credit-cards/shopping/simplyclick-sbi-card.page",
     },
 ];
 
