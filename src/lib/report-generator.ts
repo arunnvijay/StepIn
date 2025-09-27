@@ -109,7 +109,7 @@ const generateDocxHtml = (data: ProcessedData): string => {
         <br/>
         <div style="text-align: center;">
           <h2>Your Thin-file Score</h2>
-          <h3 style="font-size: 2em; margin: 0;">${scoreResult.totalScore} / 100</h3>
+          <h3 style="font-size: 2em; margin: 0;">${scoreResult.totalScore} / 900</h3>
           <h4 style="font-size: 1.5em; margin-top: 5px;">${scoreResult.classification}</h4>
         </div>
         <br/>

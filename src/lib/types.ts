@@ -7,7 +7,7 @@ export const formSchema = z.object({
   address: z.string().min(1, 'Address is required'),
   phone: z.string().min(1, 'Phone number is required'),
   email: z.string().email('Invalid email address').optional().or(z.literal('')),
-  aadhaar: z.string().optional(),
+  nationalId: z.string().optional(),
   consent: z.boolean().refine((val) => val === true, {
     message: 'You must consent to document processing',
   }),

@@ -20,7 +20,7 @@ export default function WelcomePage() {
             Build Your Credit Profile, Simply.
           </h1>
           <p className="mt-4 text-lg md:text-xl text-muted-foreground">
-            StepIn is an assistant that helps India’s credit-invisible population build a financial identity. By using everyday documents, it creates a transparent path to becoming “credit ready” even without a prior credit history.
+            StepIn is an assistant that helps the credit-invisible population build a financial identity. By using everyday documents, it creates a transparent path to becoming “credit ready” even without a prior credit history.
           </p>
           <Button asChild size="lg" className="mt-8 text-lg px-10 py-6">
             <Link href="/get-started">Get Started</Link>
@@ -78,7 +78,7 @@ export default function WelcomePage() {
             <AccordionItem value="item-1">
               <AccordionTrigger className="text-lg">About StepIn</AccordionTrigger>
               <AccordionContent className="text-base text-muted-foreground">
-                StepIn is a mobile-friendly AI assistant created for India’s credit-invisible population. Instead of relying on past credit records, it uses simple documents like bills, salary slips, and rent receipts to build a transparent financial profile. With StepIn, anyone can move from “no score” to being credit ready.
+                StepIn is a mobile-friendly AI assistant created for the credit-invisible population. Instead of relying on past credit records, it uses simple documents like bills, salary slips, and rent receipts to build a transparent financial profile. With StepIn, anyone can move from “no score” to being credit ready.
               </AccordionContent>
             </AccordionItem>
             <AccordionItem value="item-2">

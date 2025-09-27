@@ -37,8 +37,8 @@ const documentCategories = [
   { id: 'waterBills', label: '3 months water bills', required: true, maxFiles: 3 },
   { id: 'incomeProof', label: 'Monthly salary / daily wages proof', required: true, maxFiles: 1 },
   { id: 'phoneBills', label: '3 months phone bills', optional: true, maxFiles: 3 },
-  { id: 'rentReceipts', label: 'Rent receipts (3 months)', optional: true, maxFiles: 3 },
   { id: 'insurancePremium', label: 'Insurance premium receipts', optional: true, maxFiles: 6 },
+  { id: 'rentReceipts', label: 'Rent receipts (3 months)', optional: true, maxFiles: 3 },
   { id: 'propertyTax', label: 'Property tax', optional: true, maxFiles: 1 },
   { id: 'buildingTax', label: 'Building tax', optional: true, maxFiles: 1 },
   { id: 'additionalBills', label: 'Additional bills (Gas, Internet etc)', optional: true, maxFiles: 3 },
@@ -61,7 +61,7 @@ export function GetStartedClientPage() {
       address: '',
       phone: '',
       email: '',
-      aadhaar: '',
+      nationalId: '',
       consent: false,
     },
   });
@@ -273,10 +273,10 @@ export function GetStartedClientPage() {
 
                <FormField
                   control={form.control}
-                  name="aadhaar"
+                  name="nationalId"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Aadhaar Number (Optional)</FormLabel>
+                      <FormLabel>National identity number (Optional)</FormLabel>
                       <FormControl>
                         <Input placeholder="xxxx-xxxx-1234" {...field} />
                       </FormControl>

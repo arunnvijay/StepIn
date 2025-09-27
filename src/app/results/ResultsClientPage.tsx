@@ -1,11 +1,10 @@
 'use client';
 
 import { useSearchParams, useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Progress } from '@/components/ui/progress';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,12 +20,15 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { generatePdf, generateDocx } from '@/lib/report-generator';
 import { useToast } from '@/hooks/use-toast';
 import { EligibleCreditCards } from '@/components/results/EligibleCreditCards';
+import { FeedbackPopup } from '@/components/results/FeedbackPopup';
 
 export function ResultsClientPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { toast } = useToast();
   const [data, setData] = useState<ProcessedData | null>(null);
+  const [showFeedback, setShowFeedback] = useState(false);
+  const feedbackTriggered = useRef(false);
 
   useEffect(() => {
     const encodedData = searchParams.get('data');
@@ -47,12 +49,26 @@ export function ResultsClientPage() {
     }
   }, [searchParams, router]);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      // Check if the user has scrolled to the bottom of the page
+      if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 2 && !feedbackTriggered.current) {
+        setShowFeedback(true);
+        feedbackTriggered.current = true; // Prevents the popup from re-triggering
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+
   const handleShare = async () => {
     if (!data) return;
 
     const shareData = {
       title: 'My StepIn Thin-file Score',
-      text: `I generated my Thin-file Score with StepIn! My score is ${data.scoreResult.totalScore}/100, which is classified as "${data.scoreResult.classification}".`,
+      text: `I generated my Thin-file Score with StepIn! My score is ${data.scoreResult.totalScore}/900, which is classified as "${data.scoreResult.classification}".`,
       url: window.location.href,
     };
 
@@ -177,7 +193,6 @@ export function ResultsClientPage() {
                         <span className="font-medium">{category.name}</span>
                         <span className="font-semibold text-foreground">{category.points} / {category.maxPoints}</span>
                     </div>
-                    <Progress value={(category.points / category.maxPoints) * 100} />
                     <p className="text-sm text-muted-foreground mt-1">{category.reason}</p>
                 </div>
             ))}
@@ -204,6 +219,8 @@ export function ResultsClientPage() {
           This is a mock readiness report, not an official credit score from a bureau like CIBIL. It is intended to help you understand your financial profile.
         </AlertDescription>
       </Alert>
+
+      <FeedbackPopup open={showFeedback} onOpenChange={setShowFeedback} />
     </div>
   );
 }

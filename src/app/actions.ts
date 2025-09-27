@@ -55,7 +55,7 @@ export async function getRecommendationsAction(
             address: formData.address,
             phoneMasked: formData.phone.slice(0, -4) + 'xxxx',
             email: formData.email || '',
-            aadhaarMasked: formData.aadhaar ? `xxxx-xxxx-${formData.aadhaar.slice(-4)}` : '',
+            nationalIdMasked: formData.nationalId ? `xxxx-xxxx-${formData.nationalId.slice(-4)}` : '',
             electricityCount: docCounts.electricityBills,
             waterCount: docCounts.waterBills,
             phoneCount: docCounts.phoneBills,

@@ -6,13 +6,14 @@ interface ScoreMeterProps {
 
 export function ScoreMeter({ score }: ScoreMeterProps) {
   const radius = 70;
+  const maxScore = 900;
   const circumference = 2 * Math.PI * radius;
-  const offset = circumference - (score / 100) * circumference;
+  const offset = circumference - (score / maxScore) * circumference;
 
   let colorClass = 'stroke-destructive';
-  if (score >= 80) colorClass = 'stroke-green-500';
-  else if (score >= 60) colorClass = 'stroke-yellow-500';
-  else if (score >= 40) colorClass = 'stroke-orange-500';
+  if (score >= 800) colorClass = 'stroke-green-500';
+  else if (score >= 600) colorClass = 'stroke-yellow-500';
+  else if (score >= 400) colorClass = 'stroke-orange-500';
 
   return (
     <div className="relative flex items-center justify-center w-48 h-48 flex-shrink-0">
@@ -40,7 +41,7 @@ export function ScoreMeter({ score }: ScoreMeterProps) {
       </svg>
       <div className="absolute flex flex-col items-center">
         <span className="text-5xl font-bold text-foreground">{score}</span>
-        <span className="text-sm text-muted-foreground">/ 100</span>
+        <span className="text-sm text-muted-foreground">/ 900</span>
       </div>
     </div>
   );

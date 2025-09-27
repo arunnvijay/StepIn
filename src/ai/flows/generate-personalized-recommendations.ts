@@ -19,7 +19,7 @@ const GeneratePersonalizedRecommendationsInputSchema = z.object({
   address: z.string().describe('The address of the user.'),
   phoneMasked: z.string().describe('The masked phone number of the user.'),
   email: z.string().optional().describe('The email of the user, if available.'),
-  aadhaarMasked: z.string().optional().describe('The masked Aadhaar number of the user, if available.'),
+  nationalIdMasked: z.string().optional().describe('The masked National ID number of the user, if available.'),
   electricityCount: z
     .number()
     .describe('The number of electricity bill files uploaded.'),
@@ -58,6 +58,7 @@ const prompt = ai.definePrompt({
   prompt: `You are StepIn Assistant, a friendly, simple, and explainable financial-inclusion advisor.
 
   Based on the user's profile and uploaded documents, provide 3 personalized recommendations to improve their Thin-file Score.
+  The score is out of 900.
   Be concise and actionable.
 
   Here's the user's profile:
@@ -67,7 +68,7 @@ const prompt = ai.definePrompt({
   Address: {{{address}}}
   Phone: {{{phoneMasked}}}
   Email: {{{email}}}
-  Aadhaar: {{{aadhaarMasked}}}
+  National ID: {{{nationalIdMasked}}}
 
   Here's a summary of their uploaded documents:
   Electricity Bills: {{{electricityCount}}}
