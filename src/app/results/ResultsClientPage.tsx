@@ -29,6 +29,7 @@ export function ResultsClientPage() {
   const [data, setData] = useState<ProcessedData | null>(null);
   const [showFeedback, setShowFeedback] = useState(false);
   const feedbackTriggered = useRef(false);
+  const recommendationsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const encodedData = searchParams.get('data');
@@ -51,16 +52,21 @@ export function ResultsClientPage() {
 
   useEffect(() => {
     const handleScroll = () => {
-      // Check if the user has scrolled to the bottom of the page
-      if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 2 && !feedbackTriggered.current) {
-        setShowFeedback(true);
-        feedbackTriggered.current = true; // Prevents the popup from re-triggering
+      if (recommendationsRef.current && !feedbackTriggered.current) {
+        const { top } = recommendationsRef.current.getBoundingClientRect();
+        if (top <= window.innerHeight) {
+          setShowFeedback(true);
+          feedbackTriggered.current = true; // Prevents the popup from re-triggering
+        }
       }
     };
 
     window.addEventListener('scroll', handleScroll);
+    // Also run on mount in case the element is already in view
+    handleScroll();
+    
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [data]); // Re-run when data is loaded
 
 
   const handleShare = async () => {
@@ -199,7 +205,7 @@ export function ResultsClientPage() {
         </CardContent>
       </Card>
 
-      <Card className="bg-accent text-accent-foreground">
+      <Card ref={recommendationsRef} className="bg-accent text-accent-foreground">
         <CardHeader>
             <CardTitle className="flex items-center gap-2">
                 <TrendingUp />
