@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useSearchParams, useRouter } from 'next/navigation';
@@ -29,7 +30,6 @@ export function ResultsClientPage() {
   const [data, setData] = useState<ProcessedData | null>(null);
   const [showFeedback, setShowFeedback] = useState(false);
   const feedbackTriggered = useRef(false);
-  const recommendationsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const encodedData = searchParams.get('data');
@@ -52,18 +52,23 @@ export function ResultsClientPage() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (recommendationsRef.current && !feedbackTriggered.current) {
-        const { top } = recommendationsRef.current.getBoundingClientRect();
-        if (top <= window.innerHeight) {
-          setShowFeedback(true);
-          feedbackTriggered.current = true; // Prevents the popup from re-triggering
+        if (feedbackTriggered.current) return;
+
+        // Check if the user has scrolled to the bottom of the page
+        const isBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 100; // 100px buffer
+
+        if (isBottom) {
+            setShowFeedback(true);
+            feedbackTriggered.current = true; // Prevents the popup from re-triggering
+            window.removeEventListener('scroll', handleScroll); // Clean up listener once triggered
         }
-      }
     };
 
-    window.addEventListener('scroll', handleScroll);
-    // Also run on mount in case the element is already in view
-    handleScroll();
+    if (data) {
+        window.addEventListener('scroll', handleScroll);
+        // Initial check in case the page is not scrollable
+        handleScroll();
+    }
     
     return () => window.removeEventListener('scroll', handleScroll);
   }, [data]); // Re-run when data is loaded
@@ -205,7 +210,7 @@ export function ResultsClientPage() {
         </CardContent>
       </Card>
 
-      <Card ref={recommendationsRef} className="bg-accent text-accent-foreground">
+      <Card className="bg-accent text-accent-foreground">
         <CardHeader>
             <CardTitle className="flex items-center gap-2">
                 <TrendingUp />
